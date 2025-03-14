@@ -2,10 +2,13 @@ import cv2
 import os
 import numpy as np
 import time
+import argparse
 from datetime import datetime
+# import winsound  # For Windows systems
+import platform
 
 class ActionDataCollector:
-    def __init__(self, output_dir="dataset", fps=30, duration=2, preview_scale=1.0, subject_name="person1"):
+    def __init__(self, output_dir="dataset", fps=30, duration=2, preview_scale=2.0, subject_name="person1"):
         """
         Initialize the action data collector.
         
@@ -13,7 +16,7 @@ class ActionDataCollector:
             output_dir: Directory to save recorded videos
             fps: Frames per second for recording (default: 30)
             duration: Duration of each video in seconds (default: 2)
-            preview_scale: Scale factor for preview window (default: 1.0)
+            preview_scale: Scale factor for preview window (default: 2.0)
             subject_name: Name of the person being recorded (default: person1)
         """
         self.output_dir = output_dir
@@ -28,6 +31,20 @@ class ActionDataCollector:
         if not os.path.exists(output_dir):
             os.makedirs(output_dir)
     
+    def _play_beep(self, frequency=1000, duration=200):
+        """Play a beep sound."""
+        system = platform.system()
+        try:
+            if system == 'Windows':
+                winsound.Beep(frequency, duration)
+            elif system == 'Linux':
+                # For Linux systems
+                os.system(f'play -nq -t alsa synth {duration/1000} sine {frequency}')
+            elif system == 'Darwin':  # macOS
+                os.system(f'afplay /System/Library/Sounds/Ping.aiff')
+        except:
+            print("Could not play beep sound - missing dependencies")
+
     def setup_action_classes(self, action_classes, shortcuts):
         """Set up action classes with their keyboard shortcuts."""
         self.action_classes = action_classes
@@ -110,6 +127,8 @@ class ActionDataCollector:
                     recording = True
                     frames = []
                     print(f"Recording {current_class} action...")
+                    # Play start recording beep
+                    self._play_beep(frequency=1500, duration=300)
             
             # Handle recording
             if recording and not preview_mode:
@@ -127,6 +146,8 @@ class ActionDataCollector:
                     preview_mode = True
                     current_frame_idx = 0
                     print("Recording complete. Preview mode - press 's' to save, 'd' to discard.")
+                    # Play end recording beep - different tone
+                    self._play_beep(frequency=800, duration=300)
             
             # Handle preview mode
             if preview_mode:
@@ -139,11 +160,10 @@ class ActionDataCollector:
                     cv2.putText(display_frame, f"Class: {current_class}", (10, 60), 
                                 cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 0, 0), 2)
             
-            # Resize for preview if needed
-            if self.preview_scale != 1.0:
-                display_width = int(frame_width * self.preview_scale)
-                display_height = int(frame_height * self.preview_scale)
-                display_frame = cv2.resize(display_frame, (display_width, display_height))
+            # Resize for preview
+            display_width = int(frame_width * self.preview_scale)
+            display_height = int(frame_height * self.preview_scale)
+            display_frame = cv2.resize(display_frame, (display_width, display_height))
             
             cv2.imshow("Action Data Collector", display_frame)
             
@@ -160,10 +180,14 @@ class ActionDataCollector:
                 self._save_video(frames, current_class, self.subject_name)
                 preview_mode = False
                 frames = []
+                # Play beep to confirm save
+                self._play_beep(frequency=1200, duration=200)
             elif key == ord('d') and preview_mode:
                 print("Discarded recording.")
                 preview_mode = False
                 frames = []
+                # Play beep to confirm discard (different tone)
+                self._play_beep(frequency=500, duration=200)
             elif chr(key) in self.shortcut_to_class and not recording and not preview_mode:
                 current_class = self.shortcut_to_class[chr(key)]
                 print(f"Selected class: {current_class}")
@@ -199,6 +223,11 @@ class ActionDataCollector:
 
 # Example usage
 if __name__ == "__main__":
+    # Parse command line arguments
+    parser = argparse.ArgumentParser(description='Collect action recognition data')
+    parser.add_argument('--name', type=str, default="person1", help='Name of the subject being recorded')
+    args = parser.parse_args()
+    
     # Define action classes and their keyboard shortcuts
     action_classes = [
         "drink_water", "brush_teeth", "pick_up", "reading", "writing", 
@@ -208,7 +237,7 @@ if __name__ == "__main__":
     shortcuts = ['d', 'b', 'p', 'r', 'w', 'c', 'j', 'm', 't', 's']
     
     # Create data collector
-    collector = ActionDataCollector(fps=30, duration=3, subject_name="ashok")
+    collector = ActionDataCollector(fps=30, duration=3, subject_name=args.name)
     
     # Set up action classes with shortcuts
     collector.setup_action_classes(action_classes, shortcuts)

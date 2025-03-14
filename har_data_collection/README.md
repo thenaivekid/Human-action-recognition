@@ -16,7 +16,10 @@ This tool helps you collect video data for human action recognition tasks. It ca
 1. Ensure you have Python 3.6+ installed
 2. Install required packages:
    ```
-   pip install opencv-python 
+   pip install opencv-python numpy
+   sudo apt-get install sox (not necessary for windowns, only for linux)
+   # import winsound  # For Windows systems uncomment this line in action_data_collector.py
+
    ```
 
 ## Usage
