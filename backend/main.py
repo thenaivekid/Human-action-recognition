@@ -132,10 +132,10 @@ async def upload_video_link(input_link: InputLink):
 
 if __name__=="__main__":
     import os
-    os.environ["NGROK_AUTHTOKEN"] = "2rCbW45ffaTmVf03HbMluTUNCv1_4uD242hh56wg9SvHorrNR"
+    # os.environ["NGROK_AUTHTOKEN"] = "2rCbW45ffaTmVf03HbMluTUNCv1_4uD242hh56wg9SvHorrNR"
     import uvicorn
-    ngrok_tunnel=ngrok.connect(8000)
-    print('Public_URL: ',ngrok_tunnel.public_url)
-    nest_asyncio.apply()
+    # ngrok_tunnel=ngrok.connect(8000)
+    # print('Public_URL: ',ngrok_tunnel.public_url)
+    # nest_asyncio.apply()
     uvicorn.run(app)
 

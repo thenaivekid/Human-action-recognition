@@ -79,7 +79,7 @@ python run_collection.py --name your_name --video_path /path/to/video.mp4 --acti
 - whole body visible
 - only part of the body visible
 
-For each actions.
+For each action.
 
 
 

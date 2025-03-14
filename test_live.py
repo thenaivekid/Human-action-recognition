@@ -66,7 +66,7 @@ def main():
         if not ret:
             print("Error: Failed to grab frame")
             break
-        
+                    
         # Add frame to buffer - convert to RGB since models expect RGB
         rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         frame_buffer.append(rgb_frame)
