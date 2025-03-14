@@ -80,10 +80,7 @@ python run_collection.py --name your_name --video_path /path/to/video.mp4 --acti
 - only part of the body visible
 
 For each action.
-
-
-
-
+Take a video for each action in each combination of above mentioned criteria. Then change one parameter and repeat.
 
 ## File Structure
 
