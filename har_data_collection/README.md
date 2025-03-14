@@ -33,7 +33,7 @@ python run_collection.py --name your_name
 ```
 
 ### Process Existing Video
-- It will automatically ignore first and last 3 sec of the video.
+- if you give --ignore_seconds 3 at the end of cmd,it will automatically ignore first and last 3 sec of the video.
 ```bash
 python run_collection.py --name your_name --video_path /path/to/video.mp4 --action action_shortcut
 ```
@@ -59,6 +59,32 @@ python run_collection.py --name your_name --video_path /path/to/video.mp4 --acti
 - `t`: taking_a_selfie
 - `s`: salute
 
+## Custom dataset variation criteria
+- shoot from mobile
+- shoot from laptop
+- person near from camera
+- person far from camera
+- indoor
+- outdoor
+- well lit
+- bad lighting
+- dim light
+- front view
+- side view left
+- side view right
+- action in different speed
+- Posture Variations: Sitting, standing, crouching, leaning
+- different clothes
+- Different types of water bottle, brushes, pen, books, cell phones, items pick up
+- whole body visible
+- only part of the body visible
+
+For each actions.
+
+
+
+
+
 ## File Structure
 
 ```
@@ -69,10 +95,3 @@ dataset/
 └── ...
 ```
 
-## Command Line Arguments
-
-- `--name`: Subject identifier (default: "person1")
-- `--duration`: Clip duration in seconds (default: 3)
-- `--fps`: Frame rate (default: 30)
-- `--video_path`: Path to input video (for processing mode)
-- `--action`: Action class shortcut (for processing mode)
