@@ -8,7 +8,7 @@ from datetime import datetime
 import platform
 
 class ActionDataCollector:
-    def __init__(self, output_dir="dataset", fps=30, duration=2, preview_scale=2.0, subject_name="person1"):
+    def __init__(self, output_dir="dataset", fps=30, duration=2, preview_scale=1.0, subject_name="person1"):
         """
         Initialize the action data collector.
         
@@ -16,7 +16,7 @@ class ActionDataCollector:
             output_dir: Directory to save recorded videos
             fps: Frames per second for recording (default: 30)
             duration: Duration of each video in seconds (default: 2)
-            preview_scale: Scale factor for preview window (default: 2.0)
+            preview_scale: Scale factor for preview window (default: 1.0)
             subject_name: Name of the person being recorded (default: person1)
         """
         self.output_dir = output_dir
@@ -86,7 +86,7 @@ class ActionDataCollector:
         
         print("\n--- Action Recognition Data Collector ---")
         print("Press 'ESC' to quit")
-        print("Press 'r' to start recording (with 3-second countdown)")
+        print("Press SPACE to start recording (with 3-second countdown)")
         print("Use shortcut keys to select action class:")
         
         for i, (action_class, shortcut) in enumerate(zip(self.action_classes, self.shortcuts)):
@@ -172,7 +172,7 @@ class ActionDataCollector:
             # Handle key presses
             if key == 27:  # ESC key
                 break
-            elif key == ord('r') and not recording and not preview_mode and current_class:
+            elif key == 32 and not recording and not preview_mode and current_class:  # SPACE key
                 countdown = 3 * self.fps  # 3 second countdown
                 countdown_active = True
                 print(f"Countdown started for {current_class}...")
@@ -200,15 +200,15 @@ class ActionDataCollector:
         if not frames:
             return
         
-        video_path = os.path.join(self.output_dir, action_class, f"subject_{subject_name}_{action_class}.avi")
+        # Always start with _0.avi and increment from there
+        base_name = f"subject_{subject_name}_{action_class}"
+        counter = 0
         
-        # Check if file already exists and create a numbered version if needed
-        base_path = video_path
-        counter = 1
-        while os.path.exists(video_path):
-            video_path = base_path.replace('.avi', f'_{counter}.avi')
+        while True:
+            video_path = os.path.join(self.output_dir, action_class, f"{base_name}_{counter}.avi")
+            if not os.path.exists(video_path):
+                break
             counter += 1
-        
         # Create video writer
         fourcc = cv2.VideoWriter_fourcc(*'XVID')  # Using .avi format
         height, width = frames[0].shape[:2]
