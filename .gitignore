@@ -1,5 +1,8 @@
-**/__pycache__/
-**/checkpoint/
-**/logs/
-**/results/
-**/uploads/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+uv.lock
+.python-version
+uploads/
